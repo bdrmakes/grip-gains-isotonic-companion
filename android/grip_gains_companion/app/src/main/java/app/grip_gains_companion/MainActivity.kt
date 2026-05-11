@@ -324,7 +324,19 @@ class MainActivity : ComponentActivity() {
                     Box(modifier = Modifier.fillMaxSize()) {
                         NavHost(
                             navController = navController,
-                            startDestination = "main"
+                            startDestination = "main" ,
+                            enterTransition = {
+                                slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Up, tween(300))
+                            },
+                            exitTransition = {
+                                fadeOut(tween(300))
+                            },
+                            popEnterTransition = {
+                                fadeIn(tween(300))
+                            },
+                            popExitTransition = {
+                                slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.Down, tween(300))
+                            }
                         ) {
                             composable("main") {
                                 DisposableEffect(Unit) {

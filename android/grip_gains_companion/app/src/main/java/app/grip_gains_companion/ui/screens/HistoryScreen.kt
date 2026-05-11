@@ -164,33 +164,13 @@ fun HistoryScreen(
 
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
 
-    // --- PREDICTIVE BACK & SELECTION HANDLERS ---
-    var backProgress by remember { mutableFloatStateOf(0f) }
-
     BackHandler(enabled = isSelectionMode) {
         selectedSessionIds.clear()
     }
 
-    PredictiveBackHandler(enabled = !isSelectionMode) { progress ->
-        try {
-            progress.collect { backEvent ->
-                backProgress = backEvent.progress
-            }
-            onBack()
-        } catch (e: CancellationException) {
-            backProgress = 0f
-        }
-    }
-
     Scaffold(
         modifier = Modifier
-            .nestedScroll(scrollBehavior.nestedScrollConnection)
-            .graphicsLayer {
-                scaleX = 1f - (backProgress * 0.1f)
-                scaleY = 1f - (backProgress * 0.1f)
-                translationY = backProgress * (size.height * 0.3f)
-                alpha = 1f - (backProgress * 0.5f)
-            },
+            .nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             LargeTopAppBar(
                 title = {

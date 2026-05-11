@@ -119,29 +119,9 @@ fun SettingsScreen(
 
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
 
-    // --- PREDICTIVE BACK ANIMATION ---
-    var backProgress by remember { mutableFloatStateOf(0f) }
-
-    PredictiveBackHandler { progress ->
-        try {
-            progress.collect { backEvent ->
-                backProgress = backEvent.progress
-            }
-            onDismiss()
-        } catch (e: CancellationException) {
-            backProgress = 0f
-        }
-    }
-
     Scaffold(
         modifier = Modifier
-            .nestedScroll(scrollBehavior.nestedScrollConnection)
-            .graphicsLayer {
-                scaleX = 1f - (backProgress * 0.1f)
-                scaleY = 1f - (backProgress * 0.1f)
-                translationY = backProgress * (size.height * 0.3f)
-                alpha = 1f - (backProgress * 0.5f)
-            },
+            .nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             LargeTopAppBar(
                 title = { Text("Settings", fontWeight = FontWeight.Bold) },
