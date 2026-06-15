@@ -1,6 +1,6 @@
-# Grip Gains Unofficial Companion
+# Grip Gains Unofficial Isotonic Companion
 
-An unofficial iOS companion app for [gripgains.ca](https://gripgains.ca/) that adds quality-of-life features.
+An unofficial android companion app for [gripgains.ca](https://gripgains.ca/) that adds quality-of-life features. Forked from the iOS companion.
 
 ## Features
 
@@ -10,28 +10,19 @@ An unofficial iOS companion app for [gripgains.ca](https://gripgains.ca/) that a
 - **Target weight feedback** - Set a target weight and get visual, audio, and haptic feedback when you're off target
 - **Real-time force graph** - Visualize your grip force over time with a live chart
 - **End-of-set summary** - View detailed rep statistics after each set
-- **Session history** - Track your training sessions with iCloud sync
+- **Session history** - Track your training sessions and export them
 - **Share results** - Export set summaries or rep graphs as images
-
-### Experimental
-
 - **Auto-set target weight** - Automatically sets the website's target weight picker from measured weight or your configured manual target
 - **Background timer sync** - Keeps the timer accurate when the app is in background
 - **Live Activity** - Shows elapsed and remaining time in Dynamic Island when backgrounded
+- **Isotonic moetronome** - Turn on isotonic mode for a 3 second rep cadence timer for Basic Timer or normal sessions.
 
 ## Requirements
 
-- iOS 17.0+
 - Supported devices (optional - the app works without one if you just want to keep the screen awake):
   - Tindeq Progressor
   - PitchSix
   - WHC06
-
-## Installation
-
-1. Clone this repository
-2. Open `GripGainsCompanion.xcodeproj` in Xcode
-3. Build and run on your iOS device
 
 ## Disclaimer
 
